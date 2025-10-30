@@ -1,6 +1,7 @@
 import React from "react";
 import { Button, Dimensions, View } from "react-native";
 import {
+    Animator,
     Camera,
     DefaultLight,
     FilamentScene,
@@ -13,7 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import MyModel from "../../assets/models/tesla_model_3_realistic_graphics.glb";
 import { useState } from "react";
 // import MyModel from "../../assets/models/helicopter.glb";
-import MyModel from "../../assets/models/house-final.glb";
+import MyModel from "../../assets/models/house-clean.glb";
 
 
 function Scene({ runAnimation = true }) {
@@ -51,12 +52,12 @@ function Scene({ runAnimation = true }) {
 
             {/* 📦 A 3D model */}
             <Model scale={[0.01, 0.01, 0.01]} source={MyModel} >
-                {/* {runAnimation && <Animator
-          animationIndex={0}
-          transitionDuration={1000}
-          onAnimationsLoaded={(animator) => {
-          }}
-        />} */}
+                {runAnimation && <Animator
+                    animationIndex={0}
+                    transitionDuration={1000}
+                    onAnimationsLoaded={(animator) => {
+                    }}
+                />}
             </Model>
 
             {/* 📹 A camera through which the scene is observed and projected onto the view */}
